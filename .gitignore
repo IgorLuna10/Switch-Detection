@@ -1,0 +1,28 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+env/
+
+# ── Model weights (large binary files — store with Git LFS) ──
+# Uncomment to exclude from repo and use Git LFS instead:
+# yolo11n.pt
+# model/switch_box_classifier.pt
+
+# ── Training data (grows large — exclude from repo) ──────────
+data/
+
+# ── Logs & temp ──────────────────────────────────────────────
+*.log
+*.tmp
+config/*.tmp
+
+# ── OS ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE ──────────────────────────────────────────────────────
+.vscode/
+.idea/
