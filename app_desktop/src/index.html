@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Switch Game Detector</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Tesseract.js CDN for WebAssembly OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- HEADER -->
+      <header class="app-header">
+        <div class="header-logo">
+          <span class="controller-icon">🎮</span>
+          <h1>Switch Detector <span class="badge-v">v6.0</span></h1>
+        </div>
+        <div class="connection-status" id="conn-status">
+          <span class="status-indicator offline"></span>
+          <span class="status-text">OFFLINE</span>
+        </div>
+      </header>
+
+      <!-- MAIN LAYOUT -->
+      <div class="dashboard-grid">
+        <!-- LEFT: CAMERA FEED & TELEMETRY -->
+        <div class="grid-col left-col">
+          <div class="card camera-card">
+            <h2>Live Scanner Feed</h2>
+            <div class="video-container">
+              <video id="webcam-feed" autoplay playsinline></video>
+              <canvas id="capture-canvas" style="display: none;"></canvas>
+            </div>
+          </div>
+
+          <div class="card telemetry-card">
+            <h2>Sensor Telemetry</h2>
+            <div class="telemetry-info">
+              <div class="info-row">
+                <span class="info-label">Active Platform:</span>
+                <span id="active-platform" class="platform-badge platform-none">—</span>
+              </div>
+              <div class="info-row status-detail">
+                <span class="info-label">Status Details:</span>
+                <div id="status-detail-text" class="status-text-scanning">Awaiting sensor...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: CATALOG & SYSTEM LOGS -->
+        <div class="grid-col right-col">
+          <div class="card history-card">
+            <div class="card-header-row">
+              <h2>Identified Games Catalog</h2>
+              <div class="header-actions">
+                <button id="export-excel-btn" class="btn-action btn-secondary">Export CSV</button>
+                <button id="clear-history-btn" class="btn-text">Clear</button>
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Platform</th>
+                    <th>Franchise</th>
+                    <th>Identified Title</th>
+                    <th>Raw OCR</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="history-body">
+                  <!-- Scanned entries will be populated here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card logs-card">
+            <div class="card-header-row">
+              <h2>System Logs</h2>
+              <button id="clear-logs-btn" class="btn-text">Clear</button>
+            </div>
+            <div class="log-console" id="log-console">
+              <div class="log-line system">[SYSTEM] App initialized. Camera capture starting...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLASSMORPHIC POPUP MODAL -->
+    <div class="modal-overlay" id="confirm-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="warning-icon">📢</span>
+          <h3>Game Title Verification</h3>
+        </div>
+        <p class="modal-intro">The sensor identified a game cover. Please confirm if the reading is correct:</p>
+        
+        <div class="detection-showcase">
+          <div class="showcase-item crop-preview-container">
+            <span class="showcase-label">Cropped Cover Preview:</span>
+            <div class="crop-image-box">
+              <img id="modal-crop-img" src="" alt="Cropped Cover" />
+            </div>
+          </div>
+          <div class="showcase-item">
+            <span class="showcase-label">Identified Game:</span>
+            <span class="showcase-val" id="modal-game-title">—</span>
+          </div>
+          <div class="showcase-item">
+            <span class="showcase-label">Raw OCR Read:</span>
+            <span class="showcase-val-raw" id="modal-raw-ocr">—</span>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button id="modal-btn-yes" class="btn-action btn-yes">Yes, Correct (Y)</button>
+          <button id="modal-btn-no" class="btn-action btn-no">No, Reject (N)</button>
+        </div>
+
+        <div class="correction-drawer" id="correction-drawer">
+          <div class="divider"><span>OR TEACH THE AI</span></div>
+          <form id="correction-form" class="correction-form">
+            <div class="input-group">
+              <input type="text" id="correction-input" placeholder="Enter correct game title..." required />
+              <button type="submit" class="btn-action btn-submit">Teach AI</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
