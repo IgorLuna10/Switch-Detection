@@ -26,3 +26,7 @@ Thumbs.db
 # ── IDE ──────────────────────────────────────────────────────
 .vscode/
 .idea/
+
+# ── Tests (keep local only) ──────────────────────────────────
+detector/tests.py
+collection_assets/**/test_*.jpg
